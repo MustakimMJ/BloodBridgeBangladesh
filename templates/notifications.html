@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notifications - BloodBridge Bangladesh</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo" style="margin-bottom: 30px; font-size: 18px;">
+                <div class="logo-icon">🩸</div>
+                <span>BloodBridge</span>
+            </div>
+            
+            <ul class="sidebar-menu">
+                <li class="sidebar-menu-item">
+                    <a href="/dashboard" class="sidebar-menu-link">
+                        <span>📊</span> Dashboard
+                    </a>
+                </li>
+                <li class="sidebar-menu-item">
+                    <a href="/notifications" class="sidebar-menu-link active">
+                        <span>🔔</span> Notifications
+                    </a>
+                </li>
+                <li class="sidebar-menu-item">
+                    <a href="/donation-history" class="sidebar-menu-link">
+                        <span>📋</span> Donation History
+                    </a>
+                </li>
+                <li class="sidebar-menu-item" style="margin-top: 40px; border-top: 1px solid var(--light-gray); padding-top: 20px;">
+                    <a href="/logout" class="sidebar-menu-link">
+                        <span>🚪</span> Logout
+                    </a>
+                </li>
+            </ul>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="dashboard-header">
+                <h1>Notifications</h1>
+            </div>
+            
+            <div style="display: grid; gap: 15px;">
+                <div class="card" style="border-left: 4px solid #E63946;">
+                    <div style="display: flex; justify-content: space-between; align-items: start;">
+                        <div>
+                            <h3 style="font-size: 18px; font-weight: 700; margin-bottom: 5px;">🚨 Emergency Blood Request Nearby</h3>
+                            <p style="color: var(--text-light); font-size: 14px;">Your blood group B+ is urgently needed at Dhaka Medical College Hospital</p>
+                            <p style="font-size: 12px; color: var(--text-light); margin-top: 10px;">2 hours ago</p>
+                        </div>
+                        <span class="badge badge-danger">Unread</span>
+                    </div>
+                    <a href="/emergency-request" class="btn btn-primary btn-small" style="margin-top: 15px;">View Request</a>
+                </div>
+                
+                <div class="card" style="border-left: 4px solid #22C55E;">
+                    <div style="display: flex; justify-content: space-between; align-items: start;">
+                        <div>
+                            <h3 style="font-size: 18px; font-weight: 700; margin-bottom: 5px;">✓ Donation Confirmed</h3>
+                            <p style="color: var(--text-light); font-size: 14px;">Your recent donation was successfully completed and has saved 3 lives!</p>
+                            <p style="font-size: 12px; color: var(--text-light); margin-top: 10px;">1 day ago</p>
+                        </div>
+                        <span class="badge badge-success">Read</span>
+                    </div>
+                </div>
+                
+                <div class="card" style="border-left: 4px solid #457B9D;">
+                    <div style="display: flex; justify-content: space-between; align-items: start;">
+                        <div>
+                            <h3 style="font-size: 18px; font-weight: 700; margin-bottom: 5px;">📅 Donation Reminder</h3>
+                            <p style="color: var(--text-light); font-size: 14px;">You are now eligible to donate blood. Help save lives today!</p>
+                            <p style="font-size: 12px; color: var(--text-light); margin-top: 10px;">3 days ago</p>
+                        </div>
+                        <span class="badge badge-success">Read</span>
+                    </div>
+                    <a href="/search-donor" class="btn btn-secondary btn-small" style="margin-top: 15px;">Find Recipients</a>
+                </div>
+                
+                <div class="card" style="border-left: 4px solid #F59E0B;">
+                    <div style="display: flex; justify-content: space-between; align-items: start;">
+                        <div>
+                            <h3 style="font-size: 18px; font-weight: 700; margin-bottom: 5px;">👤 Profile Update</h3>
+                            <p style="color: var(--text-light); font-size: 14px;">Your profile has been verified and approved!</p>
+                            <p style="font-size: 12px; color: var(--text-light); margin-top: 10px;">1 week ago</p>
+                        </div>
+                        <span class="badge badge-success">Read</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/utils.js') }}"></script>
+</body>
+</html>

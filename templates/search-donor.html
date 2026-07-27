@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Donors - BloodBridge Bangladesh</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body style="background: var(--background);">
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/" class="logo">
+                <div class="logo-icon">🩸</div>
+                <span>BloodBridge BD</span>
+            </a>
+            
+            <ul class="nav-menu">
+                <li><a href="/">Home</a></li>
+                <li><a href="/search-donor" class="active">Find Donor</a></li>
+                <li><a href="/emergency-request">Emergency</a></li>
+                <li><a href="/hospitals">Hospitals</a></li>
+                <li><a href="/blood-banks">Blood Banks</a></li>
+            </ul>
+            
+            <div class="nav-buttons">
+                {% if 'user_id' in session %}
+                <a href="/dashboard" class="btn btn-primary">Dashboard</a>
+                <a href="/logout" class="btn btn-outline">Logout</a>
+                {% else %}
+                <a href="/login" class="btn btn-outline">Login</a>
+                <a href="/register" class="btn btn-primary">Register</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Find Blood Donors</h2>
+                <p class="section-subtitle">Search for available donors in your area</p>
+            </div>
+            
+            <!-- Filters -->
+            <div class="search-filter">
+                <h3 style="font-size: 18px; font-weight: 700; margin-bottom: 20px;">Filter Donors</h3>
+                <div class="filter-row">
+                    <div class="form-group">
+                        <label for="blood_group">Blood Group</label>
+                        <select id="blood_group">
+                            <option value="">All Blood Groups</option>
+                            <option value="O+">O+ (O Positive)</option>
+                            <option value="O-">O- (O Negative)</option>
+                            <option value="A+">A+ (A Positive)</option>
+                            <option value="A-">A- (A Negative)</option>
+                            <option value="B+">B+ (B Positive)</option>
+                            <option value="B-">B- (B Negative)</option>
+                            <option value="AB+">AB+ (AB Positive)</option>
+                            <option value="AB-">AB- (AB Negative)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="division">Division</label>
+                        <select id="division">
+                            <option value="">All Divisions</option>
+                            <option value="Dhaka">Dhaka</option>
+                            <option value="Chittagong">Chittagong</option>
+                            <option value="Khulna">Khulna</option>
+                            <option value="Rajshahi">Rajshahi</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="district">District</label>
+                        <input type="text" id="district" placeholder="Enter district">
+                    </div>
+                    
+                    <div style="display: flex; align-items: flex-end; gap: 10px;">
+                        <button onclick="searchDonors()" class="btn btn-primary">Search</button>
+                        <button onclick="resetFilters()" class="btn btn-outline">Reset</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Results -->
+            <div id="donors-container" style="display: grid; gap: 20px;">
+                <div style="text-align: center; padding: 40px; color: var(--text-light);">
+                    <p>Use the filters above to search for donors</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-bottom">
+            <p>&copy; Nusrat Jahan and Team</p>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/utils.js') }}"></script>
+    <script>
+        async function searchDonors() {
+            const bloodGroup = document.getElementById('blood_group').value;
+            const division = document.getElementById('division').value;
+            const district = document.getElementById('district').value;
+            
+            const params = new URLSearchParams();
+            if (bloodGroup) params.append('blood_group', bloodGroup);
+            if (division) params.append('division', division);
+            if (district) params.append('district', district);
+            
+            try {
+                const response = await API.get(`/api/donors?${params}`);
+                
+                if (response.success) {
+                    displayDonors(response.donors);
+                } else {
+                    toast.error('Error loading donors');
+                }
+            } catch (error) {
+                toast.error('Failed to search donors');
+                console.error('Error:', error);
+            }
+        }
+        
+        function displayDonors(donors) {
+            const container = document.getElementById('donors-container');
+            
+            if (donors.length === 0) {
+                container.innerHTML = '<div style="text-align: center; padding: 40px; color: var(--text-light);">No donors found matching your criteria</div>';
+                return;
+            }
+            
+            container.innerHTML = donors.map(donor => `
+                <div class="card">
+                    <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 20px;">
+                        <div>
+                            <h3 style="font-size: 20px; font-weight: 700; margin-bottom: 5px;">${donor.full_name}</h3>
+                            <p style="color: var(--text-light); font-size: 14px;">📍 ${donor.district}, ${donor.upazila}</p>
+                        </div>
+                        <span class="badge badge-primary">${donor.blood_group}</span>
+                    </div>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid var(--light-gray);">
+                        <div>
+                            <p style="font-size: 12px; color: var(--text-light); text-transform: uppercase; letter-spacing: 0.5px;">Last Donation</p>
+                            <p style="font-weight: 600;">${donor.last_donation || 'Never'}</p>
+                        </div>
+                        <div>
+                            <p style="font-size: 12px; color: var(--text-light); text-transform: uppercase; letter-spacing: 0.5px;">Phone</p>
+                            <p style="font-weight: 600;">${donor.phone}</p>
+                        </div>
+                    </div>
+                    
+                    <div style="display: flex; gap: 10px;">
+                        <a href="#" class="btn btn-primary btn-small" onclick="viewProfile(${donor.id})">View Profile</a>
+                        <a href="/emergency-request" class="btn btn-outline btn-small">Request Blood</a>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        function resetFilters() {
+            document.getElementById('blood_group').value = '';
+            document.getElementById('division').value = '';
+            document.getElementById('district').value = '';
+            document.getElementById('donors-container').innerHTML = '<div style="text-align: center; padding: 40px; color: var(--text-light);">Use the filters above to search for donors</div>';
+        }
+        
+        function viewProfile(donorId) {
+            // In a real app, this would navigate to the donor's profile
+            toast.info('Donor profile view');
+        }
+    </script>
+</body>
+</html>

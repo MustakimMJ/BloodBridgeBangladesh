@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BloodBridge Bangladesh - Connect Donors & Save Lives</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/" class="logo">
+                <div class="logo-icon">🩸</div>
+                <span>BloodBridge BD</span>
+            </a>
+            
+            <ul class="nav-menu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="/search-donor">Find Donor</a></li>
+                <li><a href="/emergency-request">Emergency</a></li>
+                <li><a href="/hospitals">Hospitals</a></li>
+                <li><a href="/blood-banks">Blood Banks</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            
+            <div class="nav-buttons">
+                {% if 'user_id' in session %}
+                <a href="/dashboard" class="btn btn-primary">Dashboard</a>
+                <a href="/logout" class="btn btn-outline">Logout</a>
+                {% else %}
+                <a href="/login" class="btn btn-outline">Login</a>
+                <a href="/register" class="btn btn-primary">Register</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Donate Blood. Save Lives.</h1>
+            <p>Connecting blood donors with patients across Bangladesh instantly.</p>
+            <div class="hero-buttons">
+                <a href="/search-donor" class="btn btn-primary" style="background: white; color: #E63946;">Find Blood Donor</a>
+                <a href="/register" class="btn btn-outline" style="border-color: white; color: white;">Become a Donor</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistics -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header text-center">
+                <h2 class="section-title">Our Impact</h2>
+                <p class="section-subtitle">Making a difference in lives across Bangladesh</p>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-card fade-in">
+                    <div class="stat-number">5,000+</div>
+                    <div class="stat-label">Registered Donors</div>
+                </div>
+                <div class="stat-card fade-in">
+                    <div class="stat-number">2,500+</div>
+                    <div class="stat-label">Successful Donations</div>
+                </div>
+                <div class="stat-card fade-in">
+                    <div class="stat-number">150+</div>
+                    <div class="stat-label">Hospitals Connected</div>
+                </div>
+                <div class="stat-card fade-in">
+                    <div class="stat-number">7,500+</div>
+                    <div class="stat-label">Lives Saved</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="section" style="background: var(--background);">
+        <div class="container">
+            <div class="section-header text-center">
+                <h2 class="section-title">Why Choose BloodBridge?</h2>
+                <p class="section-subtitle">Efficient, transparent, and life-saving</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🔍</div>
+                    <h3 class="feature-title">Search Donors</h3>
+                    <p class="feature-desc">Instantly find compatible blood donors near you with real-time availability</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🚨</div>
+                    <h3 class="feature-title">Emergency Requests</h3>
+                    <p class="feature-desc">Post urgent blood requests and reach hundreds of donors immediately</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🏥</div>
+                    <h3 class="feature-title">Hospital Directory</h3>
+                    <p class="feature-desc">Access complete information about hospitals and blood bank services</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💾</div>
+                    <h3 class="feature-title">Donation History</h3>
+                    <p class="feature-desc">Track your donations and get recognized for your contribution</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">👥</div>
+                    <h3 class="feature-title">Volunteer Community</h3>
+                    <p class="feature-desc">Join thousands of volunteers making a real difference</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3 class="feature-title">Blood Stock Info</h3>
+                    <p class="feature-desc">Check real-time blood availability at nearby blood banks</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blood Compatibility -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header text-center">
+                <h2 class="section-title">Blood Compatibility</h2>
+                <p class="section-subtitle">Understanding universal donors and recipients</p>
+            </div>
+            <div class="grid-2">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">🩸 Universal Donor</div>
+                    </div>
+                    <p style="font-size: 18px; font-weight: 700; color: #E63946; margin-bottom: 10px;">O- (O Negative)</p>
+                    <p>Can donate to all blood groups. Critical during emergencies.</p>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">💉 Universal Recipient</div>
+                    </div>
+                    <p style="font-size: 18px; font-weight: 700; color: #457B9D; margin-bottom: 10px;">AB+ (AB Positive)</p>
+                    <p>Can receive from all blood groups. Very flexible recipients.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="section" style="background: var(--background);">
+        <div class="container">
+            <div class="section-header text-center">
+                <h2 class="section-title">How It Works</h2>
+                <p class="section-subtitle">Simple steps to make a difference</p>
+            </div>
+            <div class="grid-3" style="margin-top: 60px;">
+                <div style="text-align: center;">
+                    <div style="font-size: 48px; font-weight: 700; color: #E63946; margin-bottom: 15px;">1</div>
+                    <h3 style="font-size: 20px; font-weight: 700; margin-bottom: 10px;">Register</h3>
+                    <p style="color: var(--text-light);">Create your profile and share your blood type and availability</p>
+                </div>
+                <div style="text-align: center;">
+                    <div style="font-size: 48px; font-weight: 700; color: #E63946; margin-bottom: 15px;">2</div>
+                    <h3 style="font-size: 20px; font-weight: 700; margin-bottom: 10px;">Search</h3>
+                    <p style="color: var(--text-light);">Browse donors or post an emergency blood request</p>
+                </div>
+                <div style="text-align: center;">
+                    <div style="font-size: 48px; font-weight: 700; color: #E63946; margin-bottom: 15px;">3</div>
+                    <h3 style="font-size: 20px; font-weight: 700; margin-bottom: 10px;">Connect</h3>
+                    <p style="color: var(--text-light);">Get in touch with donors and arrange the donation</p>
+                </div>
+                <div style="text-align: center;">
+                    <div style="font-size: 48px; font-weight: 700; color: #E63946; margin-bottom: 15px;">4</div>
+                    <h3 style="font-size: 20px; font-weight: 700; margin-bottom: 10px;">Donate</h3>
+                    <p style="color: var(--text-light);">Complete the donation at a registered hospital</p>
+                </div>
+                <div style="text-align: center;">
+                    <div style="font-size: 48px; font-weight: 700; color: #E63946; margin-bottom: 15px;">5</div>
+                    <h3 style="font-size: 20px; font-weight: 700; margin-bottom: 10px;">Save Lives</h3>
+                    <p style="color: var(--text-light);">Know that you've made a real impact on someone's life</p>
+                </div>
+                <div style="text-align: center;">
+                    <div style="font-size: 48px; font-weight: 700; color: #E63946; margin-bottom: 15px;">✓</div>
+                    <h3 style="font-size: 20px; font-weight: 700; margin-bottom: 10px;">Celebrate</h3>
+                    <p style="color: var(--text-light);">Join our community of lifesavers and get recognized</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Latest Requests -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Latest Emergency Requests</h2>
+                <p class="section-subtitle">People who need blood right now</p>
+            </div>
+            <div id="latest-requests" class="grid-2" style="margin-top: 40px;">
+                <div class="card">
+                    <div style="margin-bottom: 15px;">
+                        <span class="badge badge-danger">🚨 Critical</span>
+                    </div>
+                    <h3 style="font-size: 18px; font-weight: 700; margin-bottom: 10px;">B+ Blood Needed</h3>
+                    <p style="color: var(--text-light); margin-bottom: 15px;"><strong>Patient:</strong> Ahmed Hassan</p>
+                    <p style="color: var(--text-light); margin-bottom: 15px;"><strong>Hospital:</strong> Dhaka Medical College Hospital</p>
+                    <p style="color: var(--text-light); margin-bottom: 15px;"><strong>Units:</strong> 3 units</p>
+                    <p style="color: var(--text-light); margin-bottom: 20px;"><strong>Location:</strong> Dhaka, Bangladesh</p>
+                    <a href="/register" class="btn btn-primary btn-small btn-block">Help This Patient</a>
+                </div>
+                <div class="card">
+                    <div style="margin-bottom: 15px;">
+                        <span class="badge badge-warning">⚠️ High</span>
+                    </div>
+                    <h3 style="font-size: 18px; font-weight: 700; margin-bottom: 10px;">O- Blood Required</h3>
+                    <p style="color: var(--text-light); margin-bottom: 15px;"><strong>Patient:</strong> Fatima Khan</p>
+                    <p style="color: var(--text-light); margin-bottom: 15px;"><strong>Hospital:</strong> Square Hospital</p>
+                    <p style="color: var(--text-light); margin-bottom: 15px;"><strong>Units:</strong> 2 units</p>
+                    <p style="color: var(--text-light); margin-bottom: 20px;"><strong>Location:</strong> Dhaka, Bangladesh</p>
+                    <a href="/register" class="btn btn-primary btn-small btn-block">Help This Patient</a>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 40px;">
+                <a href="/emergency-request" class="btn btn-outline">View All Requests</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Success Stories -->
+    <section class="section" style="background: var(--background);">
+        <div class="container">
+            <div class="section-header text-center">
+                <h2 class="section-title">Success Stories</h2>
+                <p class="section-subtitle">Real stories of lives saved</p>
+            </div>
+            <div class="grid-2" style="margin-top: 40px;">
+                <div class="card">
+                    <div style="margin-bottom: 15px;">
+                        <strong>Rajesh Kumar</strong>
+                        <div style="font-size: 14px; color: var(--text-light);">Blood Donor | Dhaka</div>
+                    </div>
+                    <p style="color: var(--text-light); margin-bottom: 15px; font-style: italic;">"I've donated blood 15 times through BloodBridge. Knowing that I've helped save lives makes me feel incredibly proud."</p>
+                    <p style="font-size: 13px; color: var(--text-light);">✓ Verified Donor | 15 Donations</p>
+                </div>
+                <div class="card">
+                    <div style="margin-bottom: 15px;">
+                        <strong>Amina Begum</strong>
+                        <div style="font-size: 14px; color: var(--text-light);">Patient | Narayanganj</div>
+                    </div>
+                    <p style="color: var(--text-light); margin-bottom: 15px; font-style: italic;">"During my emergency surgery, BloodBridge helped us find donors within minutes. I'm forever grateful to the entire community."</p>
+                    <p style="font-size: 13px; color: var(--text-light);">✓ Life Saved | Feb 2024</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="section" style="background: linear-gradient(135deg, #E63946 0%, #457B9D 100%); color: white;">
+        <div class="container text-center">
+            <h2 style="font-size: 36px; font-weight: 800; margin-bottom: 20px;">Ready to Save Lives?</h2>
+            <p style="font-size: 18px; margin-bottom: 30px; opacity: 0.95;">Join thousands of donors making a real difference in Bangladesh today.</p>
+            <a href="/register" class="btn btn-primary" style="background: white; color: #E63946;">Become a Donor Today</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>About BloodBridge</h4>
+                <ul class="footer-links">
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#mission">Our Mission</a></li>
+                    <li><a href="#team">Our Team</a></li>
+                    <li><a href="#careers">Careers</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Services</h4>
+                <ul class="footer-links">
+                    <li><a href="/search-donor">Find Donor</a></li>
+                    <li><a href="/emergency-request">Emergency Request</a></li>
+                    <li><a href="/hospitals">Hospitals</a></li>
+                    <li><a href="/blood-banks">Blood Banks</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Support</h4>
+                <ul class="footer-links">
+                    <li><a href="#faq">FAQ</a></li>
+                    <li><a href="#help">Help Center</a></li>
+                    <li><a href="#privacy">Privacy Policy</a></li>
+                    <li><a href="#terms">Terms of Service</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Connect</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Facebook</a></li>
+                    <li><a href="#">Twitter</a></li>
+                    <li><a href="#">Instagram</a></li>
+                    <li><a href="#">LinkedIn</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Newsletter</h4>
+                <p style="margin-bottom: 15px; font-size: 14px;">Subscribe for updates about blood drives and emergencies.</p>
+                <form class="footer-newsletter" onsubmit="event.preventDefault(); toast.success('Subscribed!');">
+                    <input type="email" placeholder="Enter your email" required>
+                    <button class="btn btn-primary" style="white-space: nowrap;">Subscribe</button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; Nusrat Jahan and Team</p>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/utils.js') }}"></script>
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href !== '#') {
+                    e.preventDefault();
+                    smoothScroll(href);
+                }
+            });
+        });
+
+        // Active link highlighting
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-menu a');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').slice(1) === current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

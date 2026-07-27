@@ -1,0 +1,70 @@
+================================================================================
+BLOODBRIDGE BANGLADESH - PERSONAL SETUP GUIDE
+================================================================================
+
+This guide is just for you. Keep this file safe so you know exactly how to set up 
+the project on a new laptop or share the credentials with someone you trust.
+
+--------------------------------------------------------------------------------
+HOW TO SET UP ON A NEW LAPTOP
+--------------------------------------------------------------------------------
+
+STEP 1: PREREQUISITES
+1. Download and install Python (Version 3.8 or higher) from python.org
+2. Download and install MySQL Server from mysql.com
+
+STEP 2: GET THE CODE
+1. Copy this entire project folder (BloodBridgeBangladesh) to your new laptop.
+2. Open your terminal / command prompt and navigate to the project folder.
+
+STEP 3: DATABASE SETUP
+1. Open MySQL Command Line or your terminal.
+2. Log into MySQL:
+   mysql -u root -p
+3. Create the tables and insert test data by running the schema file:
+   mysql -u root -p < schema.sql
+
+STEP 4: INSTALL DEPENDENCIES
+1. In your terminal (inside the project folder), run:
+   pip install -r requirements.txt
+   (If pip doesn't work, try `pip3 install -r requirements.txt`)
+
+STEP 5: ENVIRONMENT VARIABLES (.env)
+1. If the .env file didn't copy over, create a file named `.env` in the root folder.
+2. Add your MySQL credentials inside it:
+   DB_HOST=localhost
+   DB_USER=root
+   DB_PASSWORD=your_mysql_password
+   DB_NAME=bloodbridge
+   FLASK_ENV=development
+
+STEP 6: RUN THE APP
+1. In your terminal, run:
+   python app.py
+2. Open your browser and go to:
+   http://127.0.0.1:5000
+
+--------------------------------------------------------------------------------
+LOGIN CREDENTIALS (FOR TESTING)
+--------------------------------------------------------------------------------
+
+All test accounts share the same password.
+
+Password for ALL accounts below: password123
+
+1. Admin Account:
+   Email: admin@bloodbridge.com
+
+2. Test Donor 1 (John):
+   Email: john@example.com
+
+3. Test Donor 2 (Sarah):
+   Email: sarah@example.com
+
+4. Test Donor 3 (Karim):
+   Email: karim@example.com
+
+You can also test the registration flow by going to http://127.0.0.1:5000/register 
+and creating a brand new account!
+
+================================================================================

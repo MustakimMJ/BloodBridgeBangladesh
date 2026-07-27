@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leaderboard - BloodBridge Bangladesh</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body style="background: var(--background);">
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/" class="logo">
+                <div class="logo-icon">🩸</div>
+                <span>BloodBridge BD</span>
+            </a>
+            
+            <ul class="nav-menu">
+                <li><a href="/">Home</a></li>
+                <li><a href="/leaderboard" class="active">Leaderboard</a></li>
+            </ul>
+            
+            <div class="nav-buttons">
+                {% if 'user_id' in session %}
+                <a href="/dashboard" class="btn btn-primary">Dashboard</a>
+                <a href="/logout" class="btn btn-outline">Logout</a>
+                {% else %}
+                <a href="/login" class="btn btn-outline">Login</a>
+                <a href="/register" class="btn btn-primary">Register</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Top Donors</h2>
+                <p class="section-subtitle">Meet our heroes - the most generous blood donors</p>
+            </div>
+            
+            <div class="table-container" style="margin-top: 40px;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width: 10%;">Rank</th>
+                            <th style="width: 30%;">Donor Name</th>
+                            <th style="width: 15%;">Blood Group</th>
+                            <th style="width: 15%;">Donations</th>
+                            <th style="width: 15%;">Lives Saved</th>
+                            <th style="width: 15%;">Badge</th>
+                        </tr>
+                    </thead>
+                    <tbody id="leaderboard-table">
+                        <tr>
+                            <td colspan="6" style="text-align: center; padding: 40px; color: var(--text-light);">Loading...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- Recognition Section -->
+            <div class="section-header" style="margin-top: 80px;">
+                <h2 class="section-title">Donor Recognition</h2>
+                <p class="section-subtitle">Achievements and badges earned by our community</p>
+            </div>
+            
+            <div class="features-grid" style="margin-top: 40px;">
+                <div class="feature-card">
+                    <div class="feature-icon">🥇</div>
+                    <h3 class="feature-title">Bronze Donor</h3>
+                    <p class="feature-desc">5 successful donations</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🥈</div>
+                    <h3 class="feature-title">Silver Donor</h3>
+                    <p class="feature-desc">15 successful donations</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🥇</div>
+                    <h3 class="feature-title">Gold Donor</h3>
+                    <p class="feature-desc">30 successful donations</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">👑</div>
+                    <h3 class="feature-title">Lifesaver</h3>
+                    <p class="feature-desc">50 successful donations</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⭐</div>
+                    <h3 class="feature-title">Legend</h3>
+                    <p class="feature-desc">100 successful donations</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💎</div>
+                    <h3 class="feature-title">Hero</h3>
+                    <p class="feature-desc">150+ successful donations</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-bottom">
+            <p>&copy; Nusrat Jahan and Team</p>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/utils.js') }}"></script>
+    <script>
+        function getBadge(donations) {
+            if (donations >= 150) return '💎 Hero';
+            if (donations >= 100) return '⭐ Legend';
+            if (donations >= 50) return '👑 Lifesaver';
+            if (donations >= 30) return '🥇 Gold';
+            if (donations >= 15) return '🥈 Silver';
+            if (donations >= 5) return '🥇 Bronze';
+            return '-';
+        }
+        
+        async function loadLeaderboard() {
+            try {
+                const response = await API.get('/api/leaderboard');
+                if (response.success) {
+                    displayLeaderboard(response.leaders);
+                }
+            } catch (error) {
+                console.error('Error loading leaderboard:', error);
+                toast.error('Failed to load leaderboard');
+            }
+        }
+        
+        function displayLeaderboard(leaders) {
+            const tbody = document.getElementById('leaderboard-table');
+            
+            if (leaders.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; padding: 40px; color: var(--text-light);">No donors yet</td></tr>';
+                return;
+            }
+            
+            tbody.innerHTML = leaders.map((donor, index) => {
+                const rankEmoji = index === 0 ? '🥇' : index === 1 ? '🥈' : index === 2 ? '🥉' : `${index + 1}`;
+                return `
+                    <tr>
+                        <td><strong>${rankEmoji}</strong></td>
+                        <td>
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <img src="https://via.placeholder.com/40" alt="Avatar" style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover;">
+                                <strong>${donor.full_name}</strong>
+                            </div>
+                        </td>
+                        <td><span class="badge badge-primary">${donor.blood_group}</span></td>
+                        <td><strong>${donor.total_donations}</strong></td>
+                        <td><strong style="color: #22C55E;">${donor.lives_saved}</strong></td>
+                        <td>${getBadge(donor.total_donations)}</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+        
+        // Load leaderboard on page load
+        loadLeaderboard();
+    </script>
+</body>
+</html>

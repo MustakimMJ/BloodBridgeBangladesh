@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emergency Request - BloodBridge Bangladesh</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body style="background: var(--background);">
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/" class="logo">
+                <div class="logo-icon">🩸</div>
+                <span>BloodBridge BD</span>
+            </a>
+            
+            <ul class="nav-menu">
+                <li><a href="/">Home</a></li>
+                <li><a href="/search-donor">Find Donor</a></li>
+                <li><a href="/emergency-request" class="active">Emergency</a></li>
+                <li><a href="/hospitals">Hospitals</a></li>
+                <li><a href="/blood-banks">Blood Banks</a></li>
+            </ul>
+            
+            <div class="nav-buttons">
+                {% if 'user_id' in session %}
+                <a href="/dashboard" class="btn btn-primary">Dashboard</a>
+                <a href="/logout" class="btn btn-outline">Logout</a>
+                {% else %}
+                <a href="/login" class="btn btn-outline">Login</a>
+                <a href="/register" class="btn btn-primary">Register</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Post Emergency Request</h2>
+                <p class="section-subtitle">Reach hundreds of donors instantly in case of medical emergency</p>
+            </div>
+            
+            <div class="grid-2" style="margin-top: 40px;">
+                <!-- Form -->
+                <div class="card">
+                    <form id="emergency-form">
+                        <div class="form-group">
+                            <label for="patient_name">Patient Name *</label>
+                            <input type="text" id="patient_name" name="patient_name" placeholder="Full name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="blood_group">Blood Group *</label>
+                            <select id="blood_group" name="blood_group" required>
+                                <option value="">Select blood group</option>
+                                <option value="O+">O+ (O Positive)</option>
+                                <option value="O-">O- (O Negative)</option>
+                                <option value="A+">A+ (A Positive)</option>
+                                <option value="A-">A- (A Negative)</option>
+                                <option value="B+">B+ (B Positive)</option>
+                                <option value="B-">B- (B Negative)</option>
+                                <option value="AB+">AB+ (AB Positive)</option>
+                                <option value="AB-">AB- (AB Negative)</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="hospital">Hospital Name *</label>
+                            <input type="text" id="hospital" name="hospital" placeholder="Hospital name" required>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="division">Division *</label>
+                                <select id="division" name="division" required>
+                                    <option value="">Select division</option>
+                                    <option value="Dhaka">Dhaka</option>
+                                    <option value="Chittagong">Chittagong</option>
+                                    <option value="Khulna">Khulna</option>
+                                    <option value="Rajshahi">Rajshahi</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="district">District *</label>
+                                <input type="text" id="district" name="district" placeholder="District" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="upazila">Upazila *</label>
+                            <input type="text" id="upazila" name="upazila" placeholder="Upazila" required>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="required_date">Required Date *</label>
+                                <input type="date" id="required_date" name="required_date" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="units_required">Units Required *</label>
+                                <input type="number" id="units_required" name="units_required" min="1" placeholder="Number of units" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="emergency_level">Emergency Level *</label>
+                            <select id="emergency_level" name="emergency_level" required>
+                                <option value="">Select level</option>
+                                <option value="low">Low Priority</option>
+                                <option value="medium">Medium Priority</option>
+                                <option value="high">High Priority</option>
+                                <option value="critical">Critical</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone">Phone Number *</label>
+                            <input type="tel" id="phone" name="phone" placeholder="Contact number" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="description">Additional Details</label>
+                            <textarea id="description" name="description" placeholder="Any additional information..." style="height: 100px; resize: vertical;"></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary btn-block" style="margin-top: 20px;">Post Emergency Request</button>
+                    </form>
+                </div>
+                
+                <!-- Info Box -->
+                <div>
+                    <div class="card" style="background: linear-gradient(135deg, #E63946 0%, #d32f39 100%); color: white; margin-bottom: 20px;">
+                        <h3 style="font-size: 20px; font-weight: 700; margin-bottom: 15px;">⚠️ Emergency Tips</h3>
+                        <ul style="list-style: none;">
+                            <li style="margin-bottom: 12px;">✓ Be clear about blood group and units needed</li>
+                            <li style="margin-bottom: 12px;">✓ Provide exact hospital location</li>
+                            <li style="margin-bottom: 12px;">✓ Mark urgency level accurately</li>
+                            <li style="margin-bottom: 12px;">✓ Keep your phone number updated</li>
+                            <li style="margin-bottom: 12px;">✓ Update status once blood is received</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="card">
+                        <h3 style="font-size: 18px; font-weight: 700; margin-bottom: 15px;">Recent Emergency Requests</h3>
+                        <div id="recent-emergencies" style="display: grid; gap: 15px;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-bottom">
+            <p>&copy; Nusrat Jahan and Team</p>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/utils.js') }}"></script>
+    <script>
+        // Load recent emergency requests
+        async function loadRecentEmergencies() {
+            try {
+                const response = await API.get('/api/emergency-requests');
+                if (response.success) {
+                    const recent = response.requests.slice(0, 3);
+                    const container = document.getElementById('recent-emergencies');
+                    
+                    container.innerHTML = recent.map(req => `
+                        <div style="padding: 12px; background: var(--background); border-radius: 8px; border-left: 3px solid #E63946;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                                <strong>${req.blood_group}</strong>
+                                <span class="badge badge-danger" style="font-size: 10px;">${req.emergency_level}</span>
+                            </div>
+                            <p style="font-size: 12px; color: var(--text-light);">${req.patient_name} at ${req.hospital}</p>
+                            <p style="font-size: 11px; color: var(--text-light);">${req.units_required} units needed</p>
+                        </div>
+                    `).join('');
+                }
+            } catch (error) {
+                console.error('Error loading emergencies:', error);
+            }
+        }
+        
+        // Handle form submission
+        document.getElementById('emergency-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const formData = {
+                patient_name: document.getElementById('patient_name').value,
+                blood_group: document.getElementById('blood_group').value,
+                hospital: document.getElementById('hospital').value,
+                division: document.getElementById('division').value,
+                district: document.getElementById('district').value,
+                upazila: document.getElementById('upazila').value,
+                required_date: document.getElementById('required_date').value,
+                units_required: document.getElementById('units_required').value,
+                emergency_level: document.getElementById('emergency_level').value,
+                phone: document.getElementById('phone').value,
+                description: document.getElementById('description').value
+            };
+            
+            try {
+                const response = await API.post('/api/emergency-requests', formData);
+                
+                if (response.success) {
+                    toast.success('Emergency request posted successfully!');
+                    document.getElementById('emergency-form').reset();
+                    loadRecentEmergencies();
+                } else {
+                    toast.error(response.message || 'Failed to post request');
+                }
+            } catch (error) {
+                toast.error('Failed to post emergency request');
+                console.error('Error:', error);
+            }
+        });
+        
+        // Load data on page load
+        loadRecentEmergencies();
+    </script>
+</body>
+</html>

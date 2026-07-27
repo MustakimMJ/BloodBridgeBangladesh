@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - BloodBridge Bangladesh</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo" style="margin-bottom: 30px; font-size: 18px;">
+                <div class="logo-icon">🩸</div>
+                <span>BloodBridge</span>
+            </div>
+            
+            <ul class="sidebar-menu">
+                <li class="sidebar-menu-item">
+                    <a href="/dashboard" class="sidebar-menu-link">
+                        <span>📊</span> Dashboard
+                    </a>
+                </li>
+                <li class="sidebar-menu-item">
+                    <a href="/profile" class="sidebar-menu-link active">
+                        <span>👤</span> Profile
+                    </a>
+                </li>
+                <li class="sidebar-menu-item">
+                    <a href="/search-donor" class="sidebar-menu-link">
+                        <span>🔍</span> Find Donor
+                    </a>
+                </li>
+                <li class="sidebar-menu-item">
+                    <a href="/emergency-request" class="sidebar-menu-link">
+                        <span>🚨</span> Emergency
+                    </a>
+                </li>
+                <li class="sidebar-menu-item">
+                    <a href="/donation-history" class="sidebar-menu-link">
+                        <span>📋</span> Donation History
+                    </a>
+                </li>
+                <li class="sidebar-menu-item">
+                    <a href="/leaderboard" class="sidebar-menu-link">
+                        <span>🏆</span> Leaderboard
+                    </a>
+                </li>
+                <li class="sidebar-menu-item" style="margin-top: 40px; border-top: 1px solid var(--light-gray); padding-top: 20px;">
+                    <a href="/logout" class="sidebar-menu-link">
+                        <span>🚪</span> Logout
+                    </a>
+                </li>
+            </ul>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="dashboard-header">
+                <h1>My Profile</h1>
+            </div>
+            
+            <div class="grid-2">
+                <!-- Profile Card -->
+                <div class="card">
+                    <div style="text-align: center; margin-bottom: 30px;">
+                        <img id="profile-pic" src="https://via.placeholder.com/120" alt="Profile" style="width: 120px; height: 120px; border-radius: 50%; margin-bottom: 15px; object-fit: cover;">
+                        <h2 id="user-name" style="font-size: 24px; font-weight: 700; margin-bottom: 5px;">Loading...</h2>
+                        <p id="user-type" style="color: var(--text-light);">Member</p>
+                    </div>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 25px; padding-bottom: 25px; border-bottom: 1px solid var(--light-gray);">
+                        <div style="text-align: center;">
+                            <p style="font-size: 12px; color: var(--text-light); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 5px;">Blood Group</p>
+                            <p style="font-size: 24px; font-weight: 700; color: #E63946;" id="user-blood">O+</p>
+                        </div>
+                        <div style="text-align: center;">
+                            <p style="font-size: 12px; color: var(--text-light); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 5px;">Status</p>
+                            <p style="font-size: 14px; font-weight: 600;" id="user-status">Available</p>
+                        </div>
+                    </div>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 25px; padding-bottom: 25px; border-bottom: 1px solid var(--light-gray);">
+                        <div>
+                            <p style="font-size: 12px; color: var(--text-light); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 5px;">Total Donations</p>
+                            <p style="font-size: 20px; font-weight: 700;" id="donations-count">0</p>
+                        </div>
+                        <div>
+                            <p style="font-size: 12px; color: var(--text-light); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 5px;">Lives Saved</p>
+                            <p style="font-size: 20px; font-weight: 700; color: #22C55E;" id="lives-count">0</p>
+                        </div>
+                    </div>
+                    
+                    <div style="display: flex; gap: 10px;">
+                        <a href="#" class="btn btn-primary btn-small btn-block" onclick="editProfile()">Edit Profile</a>
+                        <a href="#" class="btn btn-outline btn-small btn-block" onclick="changePassword()">Change Password</a>
+                    </div>
+                </div>
+                
+                <!-- Personal Information -->
+                <div>
+                    <div class="card" style="margin-bottom: 20px;">
+                        <h3 style="font-size: 18px; font-weight: 700; margin-bottom: 20px;">Personal Information</h3>
+                        
+                        <div style="margin-bottom: 20px;">
+                            <p style="font-size: 12px; color: var(--text-light); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 5px;">Email</p>
+                            <p id="user-email" style="font-weight: 500;">-</p>
+                        </div>
+                        
+                        <div style="margin-bottom: 20px;">
+                            <p style="font-size: 12px; color: var(--text-light); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 5px;">Phone</p>
+                            <p id="user-phone" style="font-weight: 500;">-</p>
+                        </div>
+                        
+                        <div style="margin-bottom: 20px;">
+                            <p style="font-size: 12px; color: var(--text-light); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 5px;">Date of Birth</p>
+                            <p id="user-dob" style="font-weight: 500;">-</p>
+                        </div>
+                        
+                        <div style="margin-bottom: 20px;">
+                            <p style="font-size: 12px; color: var(--text-light); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 5px;">Gender</p>
+                            <p id="user-gender" style="font-weight: 500;">-</p>
+                        </div>
+                        
+                        <div>
+                            <p style="font-size: 12px; color: var(--text-light); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 5px;">Location</p>
+                            <p id="user-location" style="font-weight: 500;">-</p>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <h3 style="font-size: 18px; font-weight: 700; margin-bottom: 20px;">Last Donation</h3>
+                        <p id="last-donation" style="font-size: 18px; font-weight: 700; margin-bottom: 10px;">Never</p>
+                        <p style="color: var(--text-light); font-size: 14px;">Your donation saves up to 3 lives. Thank you for your contribution!</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/utils.js') }}"></script>
+    <script>
+        async function loadProfile() {
+            try {
+                const response = await API.get('/api/user');
+                if (response.success) {
+                    const user = response.user;
+                    
+                    document.getElementById('user-name').textContent = user.full_name;
+                    document.getElementById('user-email').textContent = user.email;
+                    document.getElementById('user-phone').textContent = user.phone;
+                    document.getElementById('user-blood').textContent = user.blood_group;
+                    document.getElementById('user-gender').textContent = user.gender;
+                    document.getElementById('user-status').textContent = user.availability ? 'Available' : 'Not Available';
+                    document.getElementById('donations-count').textContent = user.total_donations;
+                    document.getElementById('lives-count').textContent = user.lives_saved;
+                    document.getElementById('user-dob').textContent = user.date_of_birth;
+                    document.getElementById('user-location').textContent = `${user.upazila}, ${user.district}, ${user.division}`;
+                    document.getElementById('last-donation').textContent = user.last_donation ? DateFormatter.format(user.last_donation) : 'Never';
+                }
+            } catch (error) {
+                console.error('Error loading profile:', error);
+                toast.error('Failed to load profile');
+            }
+        }
+        
+        function editProfile() {
+            toast.info('Edit profile feature coming soon!');
+        }
+        
+        function changePassword() {
+            toast.info('Change password feature coming soon!');
+        }
+        
+        // Load profile on page load
+        loadProfile();
+    </script>
+</body>
+</html>

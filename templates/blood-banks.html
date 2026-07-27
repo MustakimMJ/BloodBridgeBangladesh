@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blood Banks - BloodBridge Bangladesh</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body style="background: var(--background);">
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/" class="logo">
+                <div class="logo-icon">🩸</div>
+                <span>BloodBridge BD</span>
+            </a>
+            
+            <ul class="nav-menu">
+                <li><a href="/">Home</a></li>
+                <li><a href="/search-donor">Find Donor</a></li>
+                <li><a href="/emergency-request">Emergency</a></li>
+                <li><a href="/hospitals">Hospitals</a></li>
+                <li><a href="/blood-banks" class="active">Blood Banks</a></li>
+            </ul>
+            
+            <div class="nav-buttons">
+                {% if 'user_id' in session %}
+                <a href="/dashboard" class="btn btn-primary">Dashboard</a>
+                <a href="/logout" class="btn btn-outline">Logout</a>
+                {% else %}
+                <a href="/login" class="btn btn-outline">Login</a>
+                <a href="/register" class="btn btn-primary">Register</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Blood Stock Information</h2>
+                <p class="section-subtitle">Real-time blood availability at hospitals and blood banks</p>
+            </div>
+            
+            <div class="search-filter" style="margin-top: 40px;">
+                <h3 style="font-size: 18px; font-weight: 700; margin-bottom: 15px;">Filter Stock</h3>
+                <div style="display: flex; gap: 15px; margin-bottom: 15px;">
+                    <button onclick="loadBloodStock()" class="btn btn-primary">All Hospitals</button>
+                    <button onclick="filterByBloodGroup('O+')" class="btn btn-outline">O+</button>
+                    <button onclick="filterByBloodGroup('A+')" class="btn btn-outline">A+</button>
+                    <button onclick="filterByBloodGroup('B+')" class="btn btn-outline">B+</button>
+                    <button onclick="filterByBloodGroup('AB+')" class="btn btn-outline">AB+</button>
+                </div>
+            </div>
+            
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Hospital</th>
+                            <th>Blood Group</th>
+                            <th>Available Units</th>
+                            <th>Last Updated</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="blood-stock-table">
+                        <tr>
+                            <td colspan="5" style="text-align: center; padding: 40px; color: var(--text-light);">Loading...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-bottom">
+            <p>&copy; Nusrat Jahan and Team</p>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/utils.js') }}"></script>
+    <script>
+        let allStock = [];
+        
+        async function loadBloodStock() {
+            try {
+                const response = await API.get('/api/blood-stock');
+                if (response.success) {
+                    allStock = response.stock;
+                    displayBloodStock(allStock);
+                }
+            } catch (error) {
+                console.error('Error loading blood stock:', error);
+                toast.error('Failed to load blood stock');
+            }
+        }
+        
+        function displayBloodStock(stock) {
+            const tbody = document.getElementById('blood-stock-table');
+            
+            if (stock.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="5" style="text-align: center; padding: 40px; color: var(--text-light);">No blood stock data available</td></tr>';
+                return;
+            }
+            
+            tbody.innerHTML = stock.map(item => {
+                let statusBadge = 'badge-success';
+                if (item.available_units < 5) statusBadge = 'badge-danger';
+                else if (item.available_units < 10) statusBadge = 'badge-warning';
+                
+                return `
+                    <tr>
+                        <td><strong>${item.hospital_id === 1 ? 'Dhaka Medical College Hospital' : item.hospital_id === 2 ? 'Square Hospital' : 'Bangladesh Medical College Hospital'}</strong></td>
+                        <td>${item.blood_group}</td>
+                        <td><strong>${item.available_units}</strong> units</td>
+                        <td>${DateFormatter.format(item.updated_at)}</td>
+                        <td><span class="badge ${statusBadge}">${item.available_units < 5 ? 'Low Stock' : item.available_units < 10 ? 'Medium Stock' : 'Adequate'}</span></td>
+                    </tr>
+                `;
+            }).join('');
+        }
+        
+        function filterByBloodGroup(bloodGroup) {
+            const filtered = allStock.filter(item => item.blood_group === bloodGroup);
+            displayBloodStock(filtered);
+        }
+        
+        // Load blood stock on page load
+        loadBloodStock();
+    </script>
+</body>
+</html>
